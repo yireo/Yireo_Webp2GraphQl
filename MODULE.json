@@ -35,6 +35,7 @@
         "Magento_Eav",
         "Magento_EavGraphQl",
         "Magento_GraphQl",
+        "Magento_GraphQlCache",
         "Magento_GraphQlResolverCache",
         "Magento_Indexer",
         "Magento_LayeredNavigation",

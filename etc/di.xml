@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Yireo\Webp2\Convertor\Convertor">
+        <plugin name="Yireo_Webp2GraphQl::cleanGraphQlCacheAfterConversion" type="Yireo\Webp2GraphQl\Plugin\CleanGraphQlCacheAfterConversion"/>
+    </type>
+</config>
