@@ -21,6 +21,8 @@
         }
     },
     "require-dev": {
+        "ext-pcre": "*",
+        "magento/module-page-cache": "^100.4",
         "phpunit/phpunit": "^10.5",
         "yireo/magento2-integration-test-helper": "~0.0"
     }

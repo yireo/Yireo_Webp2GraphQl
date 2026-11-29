@@ -13,6 +13,8 @@ class WebpUrlIdentity implements IdentityInterface, CacheIdentityInterface
     public const CACHE_TAG = 'yireo_webp2_graphql';
 
     /**
+     * Return the cache tag of GraphQL responses containing `url_webp`
+     *
      * @param array $resolvedData
      * @return string[]
      */

@@ -48,6 +48,8 @@ class CleanGraphQlCacheAfterConversion
     }
 
     /**
+     * Check whether the WebP image of the given image already exists and is newer than the image itself
+     *
      * @param Image $image
      * @return bool
      */

@@ -6,7 +6,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 use Magento\PageCache\Model\Cache\Type as PageCache;
 use Magento\TestFramework\Helper\Bootstrap;
-use Magento\TestFramework\ObjectManager;
+use Magento\Framework\ObjectManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Yireo\NextGenImages\Exception\ConvertorException;
 use Yireo\NextGenImages\Image\Image;
@@ -23,7 +23,7 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
     private const WEBP_RESPONSE = 'webp2graphql_webp_response';
     private const OTHER_RESPONSE = 'webp2graphql_other_response';
 
-    private ObjectManager $objectManager;
+    private ObjectManagerInterface $objectManager;
     private string $folder;
     private int $conversions = 0;
 
