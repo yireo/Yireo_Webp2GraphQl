@@ -43,7 +43,7 @@ class WebpUrlTest extends TestCase
     {
         $objectManager = Bootstrap::getObjectManager();
         $folder = $objectManager->get(DirectoryList::class)->getRoot().'/'.$relativeFolder;
-        $this->createFile($folder.'/webp2graphql-test.webp');
+        $this->createFile($folder.'/webp2graphql-test.jpg.webp');
 
         $this->assertNull($this->resolve($folder.'/webp2graphql-test.jpg'));
     }
@@ -68,7 +68,7 @@ class WebpUrlTest extends TestCase
         $objectManager = Bootstrap::getObjectManager();
         $root = $objectManager->get(DirectoryList::class)->getRoot();
         $targetFolder = $root.'/var/webp2graphql-test';
-        $this->createFile($targetFolder.'/webp2graphql-test.webp');
+        $this->createFile($targetFolder.'/webp2graphql-test.jpg.webp');
 
         $fileDriver = $objectManager->get(FileDriver::class);
         $link = $root.'/pub/media/webp2graphql-test-link';
@@ -91,9 +91,10 @@ class WebpUrlTest extends TestCase
     {
         $objectManager = Bootstrap::getObjectManager();
         $folder = $objectManager->get(DirectoryList::class)->getRoot().'/pub/media/webp2graphql-test';
-        $this->createFile($folder.'/webp2graphql-test.webp');
+        $this->createFile($folder.'/webp2graphql-test.jpg.webp');
 
-        $this->assertStringEndsWith('webp2graphql-test.webp', (string)$this->resolve($folder.'/webp2graphql-test.jpg'));
+        $webpUrl = (string)$this->resolve($folder.'/webp2graphql-test.jpg');
+        $this->assertStringEndsWith('webp2graphql-test.jpg.webp', $webpUrl);
     }
 
     private function resolve(string $sourcePath): ?string

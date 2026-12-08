@@ -151,8 +151,7 @@ class GraphQlTest extends GraphQlTestCase
         }
 
         foreach ($this->getAllImageData() as $name => $imageData) {
-            $expectedUrl = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $imageData['url']);
-            $this->assertSame($expectedUrl, $imageData['url_webp'], $name);
+            $this->assertSame($imageData['url'].'.webp', $imageData['url_webp'], $name);
         }
     }
 

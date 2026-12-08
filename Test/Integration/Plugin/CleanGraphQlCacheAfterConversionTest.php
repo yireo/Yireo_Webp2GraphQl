@@ -58,11 +58,11 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
      */
     public function testCleansWebpCacheTagWhenNewWebpIsCreated(): void
     {
-        $this->createFile($this->folder.'/image.jpg', time() - 60);
+        $this->createJpeg($this->folder.'/image.jpg', time() - 60);
 
         $webpImage = $this->convert($this->folder.'/image.jpg');
 
-        $this->assertSame($this->folder.'/image.webp', $webpImage->getPath());
+        $this->assertSame($this->folder.'/image.jpg.webp', $webpImage->getPath());
         $this->assertSame(1, $this->conversions);
         $this->assertFalse($this->isCached(self::WEBP_RESPONSE), 'Response with url_webp is still cached');
         $this->assertTrue($this->isCached(self::OTHER_RESPONSE), 'Other responses should stay cached');
@@ -77,8 +77,8 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
      */
     public function testCleansWebpCacheTagWhenStaleWebpIsRecreated(): void
     {
-        $this->createFile($this->folder.'/image.jpg', time() - 60);
-        $this->createFile($this->folder.'/image.webp', time() - 3600);
+        $this->createJpeg($this->folder.'/image.jpg', time() - 60);
+        $this->createFile($this->folder.'/image.jpg.webp', time() - 3600);
 
         $this->convert($this->folder.'/image.jpg');
 
@@ -95,8 +95,8 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
      */
     public function testKeepsCacheWhenWebpIsAlreadyUpToDate(): void
     {
-        $this->createFile($this->folder.'/image.jpg', time() - 60);
-        $this->createFile($this->folder.'/image.webp', time());
+        $this->createJpeg($this->folder.'/image.jpg', time() - 60);
+        $this->createFile($this->folder.'/image.jpg.webp', time());
 
         $this->convert($this->folder.'/image.jpg');
 
@@ -111,7 +111,7 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
      */
     public function testKeepsCacheWhenConversionFails(): void
     {
-        $this->createFile($this->folder.'/image.jpg', time() - 60);
+        $this->createJpeg($this->folder.'/image.jpg', time() - 60);
 
         try {
             $this->convert($this->folder.'/image.jpg');
@@ -129,8 +129,7 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
         $convertWrapper->method('convert')->willReturnCallback(
             function (string $source, string $destination): void {
                 $this->conversions++;
-                $this->objectManager->get(FileDriver::class)->copy($source, $destination);
-                $this->objectManager->get(FileDriver::class)->touch($destination, time());
+                $this->createFile($destination, time());
             }
         );
 
@@ -146,6 +145,15 @@ class CleanGraphQlCacheAfterConversionTest extends TestCase
     private function isCached(string $identifier): bool
     {
         return $this->objectManager->get(PageCache::class)->load($identifier) !== false;
+    }
+
+    private function createJpeg(string $path, int $modificationTime): void
+    {
+        $fixture = $this->objectManager->get(DirectoryList::class)->getRoot()
+            .'/dev/tests/integration/testsuite/Magento/Catalog/_files/magento_image.jpg';
+        $fileDriver = $this->objectManager->get(FileDriver::class);
+        $fileDriver->copy($fixture, $path);
+        $fileDriver->touch($path, $modificationTime);
     }
 
     private function createFile(string $path, int $modificationTime): void

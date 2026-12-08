@@ -139,7 +139,7 @@ export function getImages(result: GraphQlResult): Record<string, ImageData> {
 }
 
 export function toWebpUrl(url: string): string {
-    return url.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+    return url + '.webp';
 }
 
 export async function getStatus(page: Page, url: string): Promise<number> {
