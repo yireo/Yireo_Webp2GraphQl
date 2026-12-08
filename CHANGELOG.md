@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.7] - 08 December 2026
+### Fixed
+- Cached GraphQL responses no longer keep returning a null `url_webp` after the WebP image has been created; the cache for `url_webp` is now cleaned whenever Yireo_Webp2 creates or updates a WebP image
+- The module can be installed again together with Yireo_Webp2 0.14, which requires Yireo_NextGenImages 0.6
+
 ## [1.0.6] - 25 November 2026
 ### Added
 - Support for PHP 8.5
